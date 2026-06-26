@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: Clientes de Sakila, con tipos normalizados.
+    columns:
+      - name: customer_id
+        description: Identificador único del cliente.
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+
+  - name: stg_rental
+    description: >
+      Rentas de películas. return_date es NULL para rentas activas
+      (aún no devueltas); is_returned distingue explícitamente ese caso.
+    columns:
+      - name: rental_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customer')
+                field: customer_id
+
+  - name: stg_payment
+    description: >
+      Pagos de clientes. rental_id puede ser NULL en 5 registros del
+      dataset original (pagos no asociados a una renta específica).
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+
+  - name: stg_film
+    description: Catálogo de películas con tipos normalizados.
+    columns:
+      - name: film_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_film_category
+    description: Relación película-categoría con el nombre de categoría resuelto.
+
+  - name: stg_inventory
+    description: Copias físicas de cada película disponibles por tienda.
+    columns:
+      - name: inventory_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_address
+    description: Direcciones con geografía resuelta (ciudad y país).
+    columns:
+      - name: address_id
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,201 @@
+{
+  "run_timestamp": "2026-06-26T22:13:18.238960+00:00",
+  "total_checks": 24,
+  "passed_checks": 24,
+  "critical_failures": 0,
+  "warning_failures": 0,
+  "results": [
+    {
+      "table": "dim_customer",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "customer_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_customer",
+      "expectation_type": "ExpectColumnValuesToBeUnique",
+      "column": "customer_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_customer",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "email",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_customer",
+      "expectation_type": "ExpectColumnValuesToMatchRegex",
+      "column": "email",
+      "severity": "warning",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_customer",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "country",
+      "severity": "warning",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "film_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToBeUnique",
+      "column": "film_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "release_year",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "rental_rate",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "category_name",
+      "severity": "warning",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_film",
+      "expectation_type": "ExpectColumnValuesToBeInSet",
+      "column": "rating",
+      "severity": "warning",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_date",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "date_day",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_date",
+      "expectation_type": "ExpectColumnValuesToBeUnique",
+      "column": "date_day",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_date",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "day_of_week",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "dim_date",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "quarter",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "rental_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnValuesToBeUnique",
+      "column": "rental_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "customer_id",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "amount_paid",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "film_id",
+      "severity": "warning",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "fct_rentals",
+      "expectation_type": "ExpectColumnPairValuesAToBeGreaterThanB",
+      "column": "return_date",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "mart_revenue_by_category_month",
+      "expectation_type": "ExpectColumnValuesToNotBeNull",
+      "column": "category_name",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "mart_revenue_by_category_month",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "total_revenue",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    },
+    {
+      "table": "mart_revenue_by_category_month",
+      "expectation_type": "ExpectColumnValuesToBeBetween",
+      "column": "total_rentals",
+      "severity": "critical",
+      "success": true,
+      "error": null
+    }
+  ]
+}

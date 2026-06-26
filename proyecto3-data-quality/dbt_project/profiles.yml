@@ -1,0 +1,7 @@
+sakila_dwh:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../sakila.duckdb"
+      threads: 4

@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Dimensión de cliente, con geografía resuelta (ciudad/país).
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_film
+    description: Dimensión de película, con categoría resuelta.
+    columns:
+      - name: film_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: >
+      Dimensión de fecha generada dinámicamente a partir del rango real
+      de fechas observado en stg_rental (no un rango hardcodeado).
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_rentals
+    description: >
+      Tabla de hechos: una fila por renta. amount_paid usa left join
+      contra los pagos (0 si la renta aún no tiene pago registrado).
+    columns:
+      - name: rental_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: film_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_film')
+                field: film_id
+      - name: amount_paid
+        tests:
+          - not_null
+
+  - name: mart_revenue_by_category_month
+    description: Ingresos y volumen de rentas agregados por categoría y mes.
